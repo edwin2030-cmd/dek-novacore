@@ -27,6 +27,8 @@
     eye: 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z',
     download: 'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
     search: 'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
+    sol: 'M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2a1 1 0 000-2H2a1 1 0 000 2zm18 0h2a1 1 0 000-2h-2a1 1 0 000 2zM11 2v2a1 1 0 002 0V2a1 1 0 00-2 0zm0 18v2a1 1 0 002 0v-2a1 1 0 00-2 0zM5.99 4.58a1 1 0 00-1.41 1.41l1.06 1.06a1 1 0 001.41-1.41L5.99 4.58zm12.37 12.37a1 1 0 00-1.41 1.41l1.06 1.06a1 1 0 001.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 00-1.41-1.41l-1.06 1.06a1 1 0 001.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 00-1.41-1.41l-1.06 1.06a1 1 0 001.41 1.41l1.06-1.06z',
+    luna: 'M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 01-4.4 2.26 5.4 5.4 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z',
     instalar: 'M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14zm-1-6h-3V8h-2v5H8l4 4 4-4z',
     close: 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
     up: 'M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z',
@@ -57,6 +59,11 @@
     transporte: 'Transporte / Combustible', alquiler: 'Alquiler del local', servicios: 'Luz / Agua / Internet',
     publicidad: 'Publicidad', software: 'Software / Suscripciones', comida: 'Comida', impuestos: 'Impuestos / Comisiones', otros: 'Otros',
   };
+  const GASTOS_INS = {
+    insumos: 'Ingredientes / Insumos', empaques: 'Empaques', herramientas: 'Herramientas / Equipo', ayudantes: 'Ayudantes / Mano de obra',
+    transporte: 'Transporte / Delivery', alquiler: 'Alquiler del local', servicios: 'Luz / Agua / Gas / Internet',
+    publicidad: 'Publicidad', impuestos: 'Impuestos / Comisiones', otros: 'Otros',
+  };
   // Cada rubro trae sus palabras, tipos de trabajo y categorias de gasto
   const RUBROS = {
     desarrollo: { label: 'Desarrollo web y sistemas', p: 'proyecto', gastos: GASTOS_DEV, ej: 'Sistema de inventario para ferretería', ejGasto: 'Hosting anual',
@@ -71,10 +78,26 @@
       tipos: ['Boda', 'Cumpleaños', 'Quinceañero', 'Corporativo', 'Sesión de fotos', 'Decoración', 'Otro'] },
     profesional: { label: 'Servicios profesionales', p: 'servicio', gastos: GASTOS_SERV, ej: 'Contabilidad mensual – Mini súper Luz', ejGasto: 'Papelería',
       tipos: ['Asesoría', 'Contabilidad mensual', 'Trámite', 'Declaración de impuestos', 'Consultoría', 'Otro'] },
+    tecnico: { label: 'Reparación de celulares y computadoras', p: 'trabajo', gastos: GASTOS_SERV, ej: 'Cambio de pantalla – iPhone 13', ejGasto: 'Pantalla de repuesto',
+      tipos: ['Cambio de pantalla', 'Batería', 'Software / Formateo', 'Limpieza', 'Instalación de redes / cámaras', 'Otro'] },
+    belleza: { label: 'Belleza, barbería y estética', p: 'servicio', gastos: GASTOS_SERV, ej: 'Paquete de novia – María G.', ejGasto: 'Tintes y productos',
+      tipos: ['Corte', 'Color / Tinte', 'Uñas', 'Maquillaje', 'Tratamiento', 'Paquete', 'Otro'] },
+    salud: { label: 'Salud, consultorio y terapias', p: 'tratamiento', gastos: GASTOS_SERV, ej: 'Ortodoncia – Juan P. (12 meses)', ejGasto: 'Material clínico',
+      tipos: ['Consulta', 'Tratamiento', 'Terapia', 'Control', 'Procedimiento', 'Otro'] },
+    educacion: { label: 'Clases, cursos y academias', p: 'curso', gastos: GASTOS_SERV, ej: 'Clases de inglés – grupo sábado', ejGasto: 'Libros y material',
+      tipos: ['Clase particular', 'Curso', 'Taller', 'Tutoría', 'Mensualidad', 'Otro'] },
+    comida: { label: 'Comida, repostería y catering', p: 'pedido', gastos: GASTOS_INS, ej: 'Pastel de boda – 3 pisos', ejGasto: 'Harina, huevos y azúcar',
+      tipos: ['Pastel / Dulces', 'Catering', 'Bocadillos', 'Almuerzos', 'Pedido especial', 'Otro'] },
+    costura: { label: 'Costura, sublimación y bordados', p: 'pedido', gastos: GASTOS_INS, ej: '20 camisetas sublimadas – Liga Colón', ejGasto: 'Tela y vinil',
+      tipos: ['Confección', 'Arreglo', 'Uniformes', 'Sublimación', 'Bordado', 'Otro'] },
+    limpieza: { label: 'Limpieza y mantenimiento', p: 'servicio', gastos: GASTOS_SERV, ej: 'Limpieza profunda – Oficina Rodríguez', ejGasto: 'Productos de limpieza',
+      tipos: ['Limpieza de casa', 'Limpieza de oficina', 'Jardinería', 'Fumigación', 'Lavado de muebles', 'Otro'] },
+    transporte: { label: 'Transporte, mudanzas y delivery', p: 'viaje', gastos: GASTOS_SERV, ej: 'Mudanza – Colón a Panamá', ejGasto: 'Combustible',
+      tipos: ['Mudanza', 'Flete', 'Delivery', 'Traslado', 'Tour', 'Otro'] },
     otro: { label: 'Otro servicio', p: 'trabajo', gastos: GASTOS_SERV, ej: 'Instalación de aire acondicionado', ejGasto: 'Materiales',
       tipos: ['Servicio', 'Instalación', 'Mantenimiento', 'Otro'] },
   };
-  const CAT_LABEL = { ...GASTOS_DEV, ...GASTOS_SERV };
+  const CAT_LABEL = { ...GASTOS_DEV, ...GASTOS_SERV, ...GASTOS_INS };
   const METODOS = ['Yappy', 'Transferencia', 'Efectivo', 'Depósito', 'Tarjeta', 'PayPal', 'Otro'];
 
   // Palabras y catalogos del negocio que inicio sesion (se llenan en aplicarRubro)
@@ -92,6 +115,19 @@
     ['gastos', 'Gastos'], ['clientes', 'Clientes'], ['reportes', 'Reportes'],
     ...(S.cuenta?.es_admin ? [['negocios', 'Negocios']] : []), ['ajustes', 'Ajustes'],
   ];
+
+  // ---------- Tema claro / oscuro ----------
+  const temaGuardado = () => { try { return localStorage.getItem('novacore_tema') || 'auto'; } catch { return 'auto'; } };
+  const temaActual = () => document.documentElement.getAttribute('data-theme') || 'dark';
+  function aplicarTema(t) {
+    try { localStorage.setItem('novacore_tema', t); } catch {}
+    const real = t === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t;
+    document.documentElement.setAttribute('data-theme', real);
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', real === 'light' ? '#f5f6fb' : '#0a0d14');
+  }
+  matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => { if (temaGuardado() === 'auto') { aplicarTema('auto'); } });
+  const btnTema = (cls = 'icon-btn') => `<button class="${cls}" data-act="tema" title="Cambiar a modo ${temaActual() === 'light' ? 'oscuro' : 'claro'}" aria-label="Cambiar modo claro u oscuro">${ic(temaActual() === 'light' ? 'luna' : 'sol')}</button>`;
+  const saludo = () => { const h = Number(new Date().toLocaleString('en-US', { hour: 'numeric', hour12: false })); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; };
 
   // ---------- Utilidades ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -168,6 +204,13 @@
   window.addEventListener('hashchange', () => { S.route = routeFromHash(); if (S.user) render(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $modal.innerHTML) $modal.innerHTML = ''; });
   $app.addEventListener('click', onAction);
+  // En el celular las tablas se ven como tarjetas: cada celda lleva el nombre de su columna
+  const etiquetarTablas = () => $app.querySelectorAll('table.tbl:not([data-et])').forEach((t) => {
+    const cols = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (cols[i]) td.setAttribute('data-label', cols[i]); }));
+    t.setAttribute('data-et', '');
+  });
+  new MutationObserver(etiquetarTablas).observe($app, { childList: true, subtree: true });
   $modal.addEventListener('click', onAction);
 
   function routeFromHash() { const r = location.hash.replace(/^#\/?/, ''); return PAGES[r] ? r : 'dashboard'; }
@@ -285,6 +328,7 @@
       ${mode === 'login' ? '<button type="button" class="link" data-mode="reset">¿Olvidaste tu contraseña?</button>' : ''}
       ${mode === 'reset' ? '<button type="button" class="link" data-mode="login">← Volver a iniciar sesión</button>' : ''}
       <button type="button" class="btn block pwa-btn" data-pwa="install">${ic('instalar')}<span>Instalar NovaCore en este dispositivo</span></button>
+      <p class="muted sm" style="margin:16px 0 0"><a href="privacidad.html"><u>Política de privacidad</u></a></p>
     </div></div>`;
 
     $app.querySelectorAll('[data-mode]').forEach((b) => (b.onclick = () => renderAuth(b.dataset.mode)));
@@ -395,11 +439,12 @@
         <div class="side-foot">
           <div class="who" title="${esc(S.user.email)}">${esc(S.user.email)}</div>
           <button class="btn sm pwa-btn" data-pwa="install">${ic('instalar')}<span>Instalar app</span></button>
+          <button class="btn ghost sm" data-act="tema">${ic(temaActual() === 'light' ? 'luna' : 'sol')}<span>${temaActual() === 'light' ? 'Modo oscuro' : 'Modo claro'}</span></button>
           <button class="btn ghost sm" data-act="logout">${ic('logout')}<span>Cerrar sesión</span></button>
         </div>
       </aside>
       <main class="main">
-        <div class="mobile-top"><div class="brand">${logo()}</div><div class="mobile-acts"><button class="btn sm pwa-btn" data-pwa="install" aria-label="Instalar app">${ic('instalar')}<span>Instalar</span></button><button class="icon-btn" data-act="logout" aria-label="Cerrar sesión">${ic('logout')}</button></div></div>
+        <div class="mobile-top"><div class="brand">${logo()}</div><div class="mobile-acts"><button class="btn sm pwa-btn" data-pwa="install" aria-label="Instalar app">${ic('instalar')}<span>Instalar</span></button>${btnTema()}<button class="icon-btn" data-act="logout" aria-label="Cerrar sesión">${ic('logout')}</button></div></div>
         ${avisoVencimiento()}
         <header class="page-head">
           <div><h1>${page.title}</h1>${page.sub ? `<p class="muted">${page.sub}</p>` : ''}</div>
@@ -487,7 +532,7 @@
       const vacio = !S.proyectos.length && !S.ingresos.length && !S.gastos.length;
 
       return {
-        title: `Hola 👋`,
+        title: `${saludo()}${S.cuenta?.negocio?.nombre && !S.cuenta.es_admin ? ', ' + esc(S.cuenta.negocio.nombre) : ''} 👋`,
         sub: `Resumen de ${monthLabel(mk, true)}`,
         actions: `<button class="btn" data-act="new-gasto">${ic('gastos')}<span>Gasto</span></button>${btnNew('new-ingreso', 'Ingreso / abono')}`,
         html: `
@@ -778,6 +823,10 @@
               <p class="muted sm">Paga por Yappy o transferencia y manda el comprobante por WhatsApp.</p>
               ${SOPORTE ? `<a class="btn" href="${waLink(SOPORTE, `Hola, soy de ${n.nombre}. Quiero pagar la mensualidad de NovaCore.`)}" target="_blank" rel="noopener">${ic('wa')}<span>Escribir a soporte</span></a>` : ''}`}
             </div>
+            <div class="card"><div class="card-head"><h3>Apariencia</h3></div>
+              <div class="tema-opts">${[['light', 'sol', 'Claro'], ['dark', 'luna', 'Oscuro'], ['auto', 'dashboard', 'Automático']].map(([k, i, l]) => `<button type="button" class="chip ${temaGuardado() === k ? 'on' : ''}" data-act="tema-set" data-id="${k}">${ic(i)}<span>${l}</span></button>`).join('')}</div>
+              <p class="muted sm" style="margin:10px 0 0">Automático usa el mismo modo que tu celular o computadora.</p>
+            </div>
             <form class="card stack" id="f-clave">
               <div class="card-head"><h3>Cambiar contraseña</h3></div>
               <label class="field"><span>Nueva contraseña</span><input type="password" name="p1" minlength="6" required autocomplete="new-password"></label>
@@ -785,6 +834,7 @@
               <div><button class="btn" type="submit">Cambiar contraseña</button></div>
             </form>
             <p class="muted sm">Sesión iniciada como ${esc(S.user.email)}</p>
+            <p class="muted sm"><a href="privacidad.html" target="_blank" rel="noopener"><u>Política de privacidad</u></a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener"><u>Eliminar mi cuenta</u></a></p>
           </div>
         </div>`,
         mount() {
@@ -1167,6 +1217,8 @@
   // =====================================================
   const ACTIONS = {
     logout: async () => { await sb.auth.signOut(); },
+    tema: () => { aplicarTema(temaActual() === 'light' ? 'dark' : 'light'); render(); },
+    'tema-set': (t) => { aplicarTema(t); render(); },
     'new-cliente': () => clienteForm(),
     'edit-cliente': (id) => clienteForm(byId(S.clientes, id)),
     'del-cliente': (id) => removeRow('clientes', id, `¿Eliminar este cliente? Sus ${W.ps} e ingresos se conservan, pero quedarán sin cliente.`),

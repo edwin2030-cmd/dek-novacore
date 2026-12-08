@@ -1,0 +1,18 @@
+:root { --bg: #f5f6fb; --panel: #fff; --line: #e3e7f0; --text: #141a2a; --muted: #5d6679; --accent: #6553f5; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a0d14; --panel: #10151f; --line: #222a3a; --text: #e8ecf4; --muted: #8a94a8; --accent: #8b7dff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.legal { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 18px 0 6px; }
+h2 { font-size: 18px; margin: 28px 0 6px; }
+a { color: var(--accent); }
+.volver { text-decoration: none; font-weight: 600; font-size: 14px; }
+.muted { color: var(--muted); font-size: 14px; }
+ul { padding-left: 20px; }
+.caja { display: grid; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.caja label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.caja label.check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.caja input[type="email"], .caja input[type="text"] { height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+.caja button { height: 46px; border: 0; border-radius: 10px; background: #dc2626; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }

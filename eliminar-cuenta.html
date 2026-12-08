@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eliminar mi cuenta · NovaCore</title>
+  <link rel="icon" href="icons/favicon-32.png">
+  <link rel="stylesheet" href="legal.css">
+</head>
+<body>
+  <main class="legal">
+    <a class="volver" href="./">← Volver a NovaCore</a>
+    <h1>Eliminar mi cuenta de NovaCore</h1>
+    <p>Puedes pedir que se borre tu cuenta y <b>todos los datos de tu negocio</b> en cualquier momento.</p>
+
+    <h2>Qué se borra</h2>
+    <ul>
+      <li>Tu usuario (correo y contraseña).</li>
+      <li>Los datos de tu negocio y todo lo que registraste: clientes, trabajos o pedidos, ingresos, abonos y gastos.</li>
+    </ul>
+    <p>Se borra en un plazo máximo de <b>30 días</b> y no se puede recuperar. Si quieres, antes te mandamos una copia de tus datos.</p>
+
+    <h2>Cómo pedirlo</h2>
+    <form id="f" class="caja">
+      <label>Correo con el que entras a NovaCore
+        <input type="email" name="correo" required placeholder="tucorreo@ejemplo.com">
+      </label>
+      <label>Nombre del negocio
+        <input type="text" name="negocio" required>
+      </label>
+      <label class="check"><input type="checkbox" name="copia"> Quiero una copia de mis datos antes de que se borren</label>
+      <button type="submit">Pedir que borren mi cuenta</button>
+      <p class="muted">Se abrirá WhatsApp con el mensaje listo para enviarlo a soporte. Te confirmaremos cuando esté borrada.</p>
+    </form>
+  </main>
+  <script>
+    document.getElementById('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var msg = 'Hola, quiero ELIMINAR mi cuenta de NovaCore y todos mis datos.\n' +
+        'Correo: ' + f.correo.value.trim() + '\n' +
+        'Negocio: ' + f.negocio.value.trim() +
+        (f.copia.checked ? '\nAntes quiero una copia de mis datos.' : '');
+      window.open('https://wa.me/50766952340?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
