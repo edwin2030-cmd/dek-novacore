@@ -27,6 +27,7 @@
     eye: 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z',
     download: 'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
     search: 'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
+    instalar: 'M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14zm-1-6h-3V8h-2v5H8l4 4 4-4z',
     close: 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
     up: 'M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z',
     down: 'M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z',
@@ -283,6 +284,7 @@
       </form>
       ${mode === 'login' ? '<button type="button" class="link" data-mode="reset">¿Olvidaste tu contraseña?</button>' : ''}
       ${mode === 'reset' ? '<button type="button" class="link" data-mode="login">← Volver a iniciar sesión</button>' : ''}
+      <button type="button" class="btn block pwa-btn" data-pwa="install">${ic('instalar')}<span>Instalar NovaCore en este dispositivo</span></button>
     </div></div>`;
 
     $app.querySelectorAll('[data-mode]').forEach((b) => (b.onclick = () => renderAuth(b.dataset.mode)));
@@ -392,11 +394,12 @@
         <nav>${navItems().map(([k, l]) => `<a href="#/${k}" class="${k === route ? 'on' : ''}">${ic(k)}<span>${l}</span></a>`).join('')}</nav>
         <div class="side-foot">
           <div class="who" title="${esc(S.user.email)}">${esc(S.user.email)}</div>
+          <button class="btn sm pwa-btn" data-pwa="install">${ic('instalar')}<span>Instalar app</span></button>
           <button class="btn ghost sm" data-act="logout">${ic('logout')}<span>Cerrar sesión</span></button>
         </div>
       </aside>
       <main class="main">
-        <div class="mobile-top"><div class="brand">${logo()}</div><button class="icon-btn" data-act="logout" aria-label="Cerrar sesión">${ic('logout')}</button></div>
+        <div class="mobile-top"><div class="brand">${logo()}</div><div class="mobile-acts"><button class="btn sm pwa-btn" data-pwa="install" aria-label="Instalar app">${ic('instalar')}<span>Instalar</span></button><button class="icon-btn" data-act="logout" aria-label="Cerrar sesión">${ic('logout')}</button></div></div>
         ${avisoVencimiento()}
         <header class="page-head">
           <div><h1>${page.title}</h1>${page.sub ? `<p class="muted">${page.sub}</p>` : ''}</div>

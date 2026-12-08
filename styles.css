@@ -311,3 +311,20 @@ select { color-scheme: dark; }
 .lock-ic { width: 52px; height: 52px; margin: 22px 0 12px; border-radius: 14px; display: grid; place-items: center; background: rgba(248, 113, 113, .1); color: var(--neg); }
 .lock-ic .ic { width: 26px; height: 26px; fill: currentColor; }
 a.btn { text-decoration: none; }
+
+/* ---------- App instalable (PWA) ---------- */
+.pwa-btn { display: none; }
+html.pwa-puede .pwa-btn { display: inline-flex; }
+html.pwa-puede .auth-card .pwa-btn { display: flex; margin-top: 14px; }
+.mobile-acts { display: flex; align-items: center; gap: 8px; }
+.pwa-pasos ol { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 10px; line-height: 1.5; }
+.pwa-pasos .pwa-ico { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; }
+html.sin-red body::before {
+  content: 'Sin conexión: los datos se actualizarán cuando vuelva el internet';
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: calc(6px + env(safe-area-inset-top)) 12px 6px; text-align: center;
+  font-size: 12px; font-weight: 600; background: #b45309; color: #fff;
+}
+/* Abierta como app: respeta la muesca del celular */
+html.pwa-instalada .main { padding-top: max(18px, env(safe-area-inset-top)); }
+@media (max-width: 520px) { .mobile-acts .pwa-btn span { display: none; } }
