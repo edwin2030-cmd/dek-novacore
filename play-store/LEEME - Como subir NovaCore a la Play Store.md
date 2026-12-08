@@ -8,6 +8,7 @@ En esta carpeta ya está todo lo que pide la ficha:
 - `icono-512.png`: ícono de la app (512×512)
 - `banner-1024x500.png`: gráfico destacado
 - `capturas/`: 6 capturas de celular (1080×1920), hechas con datos de ejemplo
+- Términos y condiciones: https://dek-novacore-xi.vercel.app/terminos.html
 - Política de privacidad: https://dek-novacore-xi.vercel.app/privacidad.html
 - Borrar la cuenta: https://dek-novacore-xi.vercel.app/eliminar-cuenta.html
 

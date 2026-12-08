@@ -393,3 +393,13 @@ html { transition: background-color .25s; }
   .table-wrap .tbl td.acts { grid-column: 1 / -1; width: auto; display: flex; justify-content: flex-end; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
   .table-wrap .tbl td:empty { display: none; }
 }
+
+/* ---------- Legal ---------- */
+.acepto { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--muted); line-height: 1.45; cursor: pointer; }
+.acepto input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); flex: none; }
+.acepto a, .legal-links a { color: var(--text); }
+.legal-list { display: flex; flex-direction: column; }
+.legal-list a { display: flex; justify-content: space-between; padding: 11px 2px; border-bottom: 1px solid var(--line); font-weight: 500; }
+.legal-list a:last-child { border-bottom: 0; }
+.legal-list a:hover { color: var(--accent); }
+.legal-list a span { color: var(--muted); }

@@ -321,14 +321,14 @@
       <form id="auth-form" class="stack" novalidate>
         <label class="field"><span>Correo electrónico</span><input type="email" name="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com"></label>
         ${mode !== 'reset' ? `<label class="field"><span>Contraseña</span><input type="password" name="password" required minlength="6" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}" placeholder="••••••••"></label>` : ''}
-        ${mode === 'signup' ? '<label class="field"><span>Confirmar contraseña</span><input type="password" name="password2" required minlength="6" autocomplete="new-password" placeholder="••••••••"></label>' : ''}
+        ${mode === 'signup' ? '<label class="field"><span>Confirmar contraseña</span><input type="password" name="password2" required minlength="6" autocomplete="new-password" placeholder="••••••••"></label><label class="acepto"><input type="checkbox" name="acepto"> <span>Acepto los <a href="terminos.html" target="_blank" rel="noopener"><u>Términos y condiciones</u></a> y la <a href="privacidad.html" target="_blank" rel="noopener"><u>Política de privacidad</u></a></span></label>' : ''}
         <div class="auth-msg ${msg ? 'show' : ''} ${msg?.ok ? 'ok' : ''}" id="auth-msg">${esc(msg?.text)}</div>
         <button class="btn primary block" type="submit">${cta}</button>
       </form>
       ${mode === 'login' ? '<button type="button" class="link" data-mode="reset">¿Olvidaste tu contraseña?</button>' : ''}
       ${mode === 'reset' ? '<button type="button" class="link" data-mode="login">← Volver a iniciar sesión</button>' : ''}
       <button type="button" class="btn block pwa-btn" data-pwa="install">${ic('instalar')}<span>Instalar NovaCore en este dispositivo</span></button>
-      <p class="muted sm" style="margin:16px 0 0"><a href="privacidad.html"><u>Política de privacidad</u></a></p>
+      <p class="muted sm legal-links" style="margin:16px 0 0">Al usar NovaCore aceptas los <a href="terminos.html"><u>Términos y condiciones</u></a> y la <a href="privacidad.html"><u>Política de privacidad</u></a>.</p>
     </div></div>`;
 
     $app.querySelectorAll('[data-mode]').forEach((b) => (b.onclick = () => renderAuth(b.dataset.mode)));
@@ -344,6 +344,7 @@
       if (!/^\S+@\S+\.\S+$/.test(email)) return show('Escribe un correo válido.');
       if (mode !== 'reset' && password.length < 6) return show('La contraseña debe tener al menos 6 caracteres.');
       if (mode === 'signup' && password !== form.password2.value) return show('Las contraseñas no coinciden.');
+      if (mode === 'signup' && !form.acepto.checked) return show('Para activar tu cuenta debes aceptar los Términos y condiciones y la Política de privacidad.');
 
       const btn = form.querySelector('[type=submit]');
       btn.disabled = true; btn.textContent = 'Un momento…';
@@ -834,7 +835,13 @@
               <div><button class="btn" type="submit">Cambiar contraseña</button></div>
             </form>
             <p class="muted sm">Sesión iniciada como ${esc(S.user.email)}</p>
-            <p class="muted sm"><a href="privacidad.html" target="_blank" rel="noopener"><u>Política de privacidad</u></a> · <a href="eliminar-cuenta.html" target="_blank" rel="noopener"><u>Eliminar mi cuenta</u></a></p>
+            <div class="card"><div class="card-head"><h3>Legal</h3></div>
+              <div class="legal-list">
+                <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones <span>→</span></a>
+                <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad <span>→</span></a>
+                <a href="eliminar-cuenta.html" target="_blank" rel="noopener" class="neg">Eliminar mi cuenta <span>→</span></a>
+              </div>
+            </div>
           </div>
         </div>`,
         mount() {

@@ -2,7 +2,7 @@
    - Archivos de la app: primero internet (para que siempre llegue la versión nueva) y,
      si no hay conexión, la copia guardada. Así la app abre aunque no haya internet.
    - Los datos (Supabase) NO se guardan aquí: siempre se piden en vivo. */
-const VERSION = 'novacore-v2';
+const VERSION = 'novacore-v3';
 const APP = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const APP = [
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
   './privacidad.html',
+  './terminos.html',
   './legal.css',
 ];
 const CDN = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
