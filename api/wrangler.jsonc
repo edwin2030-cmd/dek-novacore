@@ -1,0 +1,12 @@
+{
+  // API de D.E.K NovaCore (reemplaza a Supabase). Publicar: npx wrangler deploy
+  // El correo del administrador NO va aquí (repo público): npx wrangler secret put ADMIN_EMAIL
+  "name": "dek-novacore-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "triggers": { "crons": ["0 9 * * *"] },
+  "vars": { "ORIGENES": "https://dek-novacore-xi.vercel.app" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "dek-novacore", "database_id": "97410f0c-193e-4f76-bf3d-d68a6e64f883" }
+  ]
+}

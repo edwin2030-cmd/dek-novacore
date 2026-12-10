@@ -1,14 +1,15 @@
 /* NovaCore - Service Worker
    - Archivos de la app: primero internet (para que siempre llegue la versión nueva) y,
      si no hay conexión, la copia guardada. Así la app abre aunque no haya internet.
-   - Los datos (Supabase) NO se guardan aquí: siempre se piden en vivo. */
-const VERSION = 'novacore-v3';
+   - Los datos (API de Cloudflare) NO se guardan aquí: siempre se piden en vivo. */
+const VERSION = 'novacore-v4';
 const APP = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './config.js',
+  './api.js',
   './pwa.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
@@ -49,7 +50,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Solo archivos de la propia app; Supabase y lo demás pasa directo
+  // Solo archivos de la propia app; la API y lo demás pasa directo
   if (url.origin !== self.location.origin) return;
 
   e.respondWith(

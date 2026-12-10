@@ -184,12 +184,11 @@
   // =====================================================
   //  ARRANQUE
   // =====================================================
-  const configured = CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY &&
-    !CFG.SUPABASE_URL.includes('TU-PROYECTO') && CFG.SUPABASE_ANON_KEY !== 'TU_ANON_KEY';
+  const configured = !!CFG.API_URL;
 
   if (!window.supabase || !configured) { renderSetup(!window.supabase); return; }
 
-  const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  const sb = window.supabase.createClient(CFG.API_URL);
 
   sb.auth.onAuthStateChange((event, session) => {
     // setTimeout evita bloqueos de supabase-js al llamar a la API dentro del callback
@@ -229,7 +228,7 @@
       const missing = /relation|does not exist|schema cache|proyectos_resumen|mi_cuenta/i.test(err.message || '');
       $app.innerHTML = `<div class="auth-wrap"><div class="auth-card setup"><div class="brand big">${logo()}</div>
         <h3 style="margin-top:20px">No se pudieron cargar los datos</h3>
-        <p class="muted">${missing ? 'Parece que las tablas no existen todavía. Abre <b>supabase.sql</b>, cópialo y ejecútalo en <b>Supabase → SQL Editor</b>. Luego recarga esta página.' : esc(err.message)}</p>
+        <p class="muted">${missing ? 'No se pudo conectar con la base de datos. Revisa tu internet e intenta de nuevo.' : esc(err.message)}</p>
         <div style="display:flex;gap:8px;margin-top:16px"><button class="btn primary" onclick="location.reload()">Reintentar</button><button class="btn ghost" data-act="logout">Cerrar sesión</button></div>
       </div></div>`;
     }
@@ -289,13 +288,11 @@
   // =====================================================
   function renderSetup(noLib) {
     $app.innerHTML = `<div class="auth-wrap"><div class="auth-card setup"><div class="brand big">${logo()}</div>
-      <h3 style="margin-top:22px">${noLib ? 'No se pudo cargar Supabase' : 'Falta conectar tu base de datos'}</h3>
+      <h3 style="margin-top:22px">${noLib ? 'No se pudo cargar NovaCore' : 'Falta conectar tu base de datos'}</h3>
       ${noLib ? '<p class="muted">Revisa tu conexión a internet y recarga la página.</p>' : `
       <ol>
-        <li>Crea un proyecto en <b>supabase.com</b>.</li>
-        <li>En <b>SQL Editor</b> pega y ejecuta el archivo <code>supabase.sql</code>.</li>
-        <li>Ve a <b>Project Settings → API</b> y copia el <b>Project URL</b> y la <b>anon / publishable key</b>.</li>
-        <li>Pégalos en el archivo <code>config.js</code> y recarga esta página.</li>
+        <li>Publica la API de la carpeta <code>api</code> en Cloudflare (<code>npx wrangler deploy</code>).</li>
+        <li>Pega su dirección en <code>API_URL</code> del archivo <code>config.js</code> y recarga esta página.</li>
       </ol>`}
     </div></div>`;
   }
@@ -312,8 +309,8 @@
   function renderAuth(mode = 'login', msg = null) {
     const allowSignup = CFG.ALLOW_SIGNUP !== false;
     if (mode === 'signup' && !allowSignup) mode = 'login';
-    const sub = { login: 'Inicia sesión para ver tu negocio', signup: '¿Ya contrataste NovaCore? Escribe el correo que diste y crea tu contraseña.', reset: 'Te enviaremos un enlace para crear una nueva contraseña' }[mode];
-    const cta = { login: 'Iniciar sesión', signup: 'Activar mi cuenta', reset: 'Enviar enlace' }[mode];
+    const sub = { login: 'Inicia sesión para ver tu negocio', signup: '¿Ya contrataste NovaCore? Escribe el correo que diste y crea tu contraseña.', reset: 'Escríbenos por WhatsApp con tu correo y te damos una clave temporal' }[mode];
+    const cta = { login: 'Iniciar sesión', signup: 'Activar mi cuenta', reset: 'Pedir clave por WhatsApp' }[mode];
     $app.innerHTML = `<div class="auth-wrap"><div class="auth-card">
       <div class="brand big">${logo()}</div>
       <p class="muted">${sub}</p>
@@ -357,9 +354,9 @@
           if (error) throw error;
           if (!data.session) return renderAuth('login', { text: 'Cuenta activada. Revisa tu correo (también en spam) y toca el enlace de confirmación para poder entrar.', ok: true });
         } else {
-          const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-          if (error) throw error;
-          return renderAuth('login', { text: 'Te enviamos un enlace a tu correo para restablecer la contraseña.', ok: true });
+          const texto = `Hola, olvidé mi contraseña de NovaCore. Mi correo es ${email}. ¿Me pueden dar una clave temporal?`;
+          if (SOPORTE) window.open(waLink(SOPORTE, texto), '_blank', 'noopener');
+          return renderAuth('login', { text: 'Te abrimos WhatsApp para pedir tu clave temporal. Cuando la recibas, entra con ella y cámbiala en Ajustes.', ok: true });
         }
       } catch (err) {
         show(authErr(err));
@@ -969,6 +966,7 @@
       <div class="modal-actions" style="margin-top:20px">
         <button class="btn ghost" data-act="toggle-negocio" data-id="${n.id}">${ic(n.estado === 'suspendido' ? 'play' : 'pause')}<span>${n.estado === 'suspendido' ? 'Reactivar' : 'Suspender'}</span></button>
         <button class="btn ghost" data-act="edit-negocio" data-id="${n.id}">${ic('edit')}<span>Editar</span></button>
+        ${n.user_id ? `<button class="btn ghost" data-act="clave-negocio" data-id="${n.id}">${ic('edit')}<span>Clave temporal</span></button>` : ''}
         <button class="btn" data-act="wa-negocio" data-id="${n.id}">${ic('wa')}<span>${n.user_id ? 'Recordatorio' : 'Invitación'}</span></button>
         <button class="btn primary" data-act="pago-negocio" data-id="${n.id}">${ic('cash')}<span>Registrar pago</span></button>
       </div>
@@ -986,7 +984,7 @@
   function invitar(n) {
     if (!n) return;
     const hola = n.contacto ? n.contacto.split(' ')[0] : '';
-    return mandarWhatsApp(n, `Hola${hola ? ' ' + hola : ''} 👋 Ya está lista tu cuenta de NovaCore para *${n.nombre}*.\n\n1. Entra a ${APP_URL}\n2. Toca "Activar mi cuenta"\n3. Escribe este correo: ${n.email}\n4. Crea tu contraseña y confirma el correo que te llega (revisa también spam).\n\nCualquier duda me escribes por aquí.`);
+    return mandarWhatsApp(n, `Hola${hola ? ' ' + hola : ''} 👋 Ya está lista tu cuenta de NovaCore para *${n.nombre}*.\n\n1. Entra a ${APP_URL}\n2. Toca "Activar mi cuenta"\n3. Escribe este correo: ${n.email}\n4. Crea tu contraseña y listo, ya puedes entrar.\n\nCualquier duda me escribes por aquí.`);
   }
   function recordar(n) {
     const d = diasHasta(n.pagado_hasta);
@@ -994,6 +992,17 @@
     const cuando = d > 0 ? `vence el ${fmtDate(n.pagado_hasta)}` : d === 0 ? 'vence hoy' : `venció el ${fmtDate(n.pagado_hasta)}`;
     return mandarWhatsApp(n, `Hola${hola ? ' ' + hola : ''}, te recuerdo que la mensualidad de NovaCore de *${n.nombre}* ${cuando}. Son ${money(n.precio_mensual)} y puedes pagar por Yappy o transferencia; me mandas el comprobante por aquí. ¡Gracias!`);
   }
+  // Olvidó su contraseña: se le pone una clave temporal y se le manda por WhatsApp
+  async function claveTemporal(n) {
+    if (!n) return;
+    if (!confirm(`¿Darle una clave temporal a ${n.nombre}? Su contraseña actual deja de funcionar.`)) return;
+    const { data: clave, error } = await sb.rpc('clave_temporal', { p_negocio: n.id });
+    if (error) return toast(error.message, 'err');
+    const hola = n.contacto ? n.contacto.split(' ')[0] : '';
+    await mandarWhatsApp(n, `Hola${hola ? ' ' + hola : ''}, esta es tu clave temporal de NovaCore: *${clave}*\n\nEntra a ${APP_URL} con tu correo ${n.email} y esa clave. Después cámbiala en Ajustes → Cambiar contraseña.`);
+    toast('Clave temporal: ' + clave);
+  }
+
   async function toggleNegocio(n) {
     if (!n) return;
     const suspender = n.estado !== 'suspendido';
@@ -1224,6 +1233,7 @@
   // =====================================================
   const ACTIONS = {
     logout: async () => { await sb.auth.signOut(); },
+    'clave-negocio': (id) => claveTemporal(byId(S.negocios, id)),
     tema: () => { aplicarTema(temaActual() === 'light' ? 'dark' : 'light'); render(); },
     'tema-set': (t) => { aplicarTema(t); render(); },
     'new-cliente': () => clienteForm(),
@@ -1245,7 +1255,7 @@
     'export-csv': () => exportCsv(),
     'new-negocio': () => negocioForm(),
     'edit-negocio': (id) => negocioForm(byId(S.negocios, id)),
-    'del-negocio': (id) => removeRow('negocios', id, '¿Eliminar este negocio y su historial de pagos? Si ya activó su cuenta, no podrá volver a entrar. Sus datos no se borran (para borrarlos, elimina su usuario en Supabase → Authentication).'),
+    'del-negocio': (id) => removeRow('negocios', id, '¿Eliminar este negocio y su historial de pagos? Si ya activó su cuenta, no podrá volver a entrar. Su usuario se elimina; los registros que guardó no se muestran a nadie más.'),
     'ver-negocio': (id) => negocioDetalle(id),
     'pago-negocio': (id) => pagoNegocioForm(byId(S.negocios, id)),
     'wa-negocio': (id) => { const n = byId(S.negocios, id); if (n) return n.user_id ? recordar(n) : invitar(n); },
