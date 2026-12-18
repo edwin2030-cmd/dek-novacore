@@ -13,6 +13,7 @@
 
   // ---------- Iconos ----------
   const ICON = {
+    sistemau: 'M6 3h3v9a3 3 0 0 0 6 0V3h3v9a6 6 0 0 1-12 0z',
     dashboard: 'M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z',
     proyectos: 'M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 0h-4V4h4v2z',
     ingresos: 'M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z',
@@ -110,6 +111,9 @@
     CATEGORIAS_GASTO = R.gastos;
     TIPOS_PROYECTO = n?.tipos?.length ? n.tipos : R.tipos;
   }
+  // Enlace al Sistema U (programa de disciplina en la PC del administrador): solo admin y en Windows
+  const linkSistemaU = (cls) => (S.cuenta?.es_admin && /Windows/.test(navigator.userAgent))
+    ? `<a class="${cls}" href="sistemau://abrir" title="Abrir el Sistema U en esta PC">${ic('sistemau')}<span>Sistema U</span></a>` : '';
   const navItems = () => [
     ['dashboard', 'Panel'], ['proyectos', W.Ps], ['ingresos', 'Ingresos'],
     ['gastos', 'Gastos'], ['clientes', 'Clientes'], ['reportes', 'Reportes'],
@@ -436,6 +440,7 @@
         <nav>${navItems().map(([k, l]) => `<a href="#/${k}" class="${k === route ? 'on' : ''}">${ic(k)}<span>${l}</span></a>`).join('')}</nav>
         <div class="side-foot">
           <div class="who" title="${esc(S.user.email)}">${esc(S.user.email)}</div>
+          ${linkSistemaU('btn sm')}
           <button class="btn sm pwa-btn" data-pwa="install">${ic('instalar')}<span>Instalar app</span></button>
           <button class="btn ghost sm" data-act="tema">${ic(temaActual() === 'light' ? 'luna' : 'sol')}<span>${temaActual() === 'light' ? 'Modo oscuro' : 'Modo claro'}</span></button>
           <button class="btn ghost sm" data-act="logout">${ic('logout')}<span>Cerrar sesión</span></button>

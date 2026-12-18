@@ -2,7 +2,7 @@
    - Archivos de la app: primero internet (para que siempre llegue la versión nueva) y,
      si no hay conexión, la copia guardada. Así la app abre aunque no haya internet.
    - Los datos (API de Cloudflare) NO se guardan aquí: siempre se piden en vivo. */
-const VERSION = 'novacore-v4';
+const VERSION = 'novacore-v5';
 const APP = [
   './',
   './index.html',
